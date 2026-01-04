@@ -46,54 +46,12 @@ return {
 				automatic_installation = { exclude = { "ocamllsp", "gleam" } },
 			})
 
-			-- Override tsserver diagnostics to filter out specific messages
-			-- local messages_to_filter = {
-			-- 	"This may be converted to an async function.",
-			-- 	"'_Assertion' is declared but never used.",
-			-- 	"'__Assertion' is declared but never used.",
-			-- 	"The signature '(data: string): string' of 'atob' is deprecated.",
-			-- 	"The signature '(data: string): string' of 'btoa' is deprecated.",
-			-- }
-			--
-			-- local function tsserver_on_publish_diagnostics_override(_, result, ctx, config)
-			-- 	local filtered_diagnostics = {}
-			--
-			-- 	for _, diagnostic in ipairs(result.diagnostics) do
-			-- 		local found = false
-			-- 		for _, message in ipairs(messages_to_filter) do
-			-- 			if diagnostic.message == message then
-			-- 				found = true
-			-- 				break
-			-- 			end
-			-- 		end
-			-- 		if not found then
-			-- 			table.insert(filtered_diagnostics, diagnostic)
-			-- 		end
-			-- 	end
-			--
-			-- 	result.diagnostics = filtered_diagnostics
-			--
-			-- 	vim.lsp.diagnostic.on_publish_diagnostics(_, result, ctx, config)
-			-- end
-
 			-- LSP servers to install (see list here: https://github.com/williamboman/mason-lspconfig.nvim#available-lsp-servers )
 			local servers = {
 				bashls = {},
-				-- clangd = {},
 				cssls = {},
-				gleam = {},
-				gopls = {
-					settings = {
-						gopls = {
-							analyses = {
-								unusedparams = true,
-							},
-							staticcheck = true,
-							gofumpt = true,
-						},
-					},
-				},
-				graphql = {},
+				-- gleam = {},
+				-- graphql = {},
 				html = {},
 				jsonls = {},
 				lua_ls = {
@@ -104,31 +62,22 @@ return {
 						},
 					},
 				},
-				marksman = {},
-				ocamllsp = {},
-				prismals = {},
-				-- pyright = {}, -- Doesn't support auto-formatting :(
+				-- marksman = {},
+				-- ocamllsp = {},
+				-- prismals = {},
 				pylsp = {},
 				rust_analyzer = {},
-				solidity = {},
-				sqlls = {},
+				-- solidity = {},
+				-- sqlls = {},
 				tailwindcss = {
-					-- filetypes = { "reason" },
 				},
 				tsserver = {
 					settings = {
 						experimental = {
-							-- enableProjectDiagnostics = true,
 						},
 					},
-					-- handlers = {
-					-- 	["textDocument/publishDiagnostics"] = vim.lsp.with(
-					-- 		tsserver_on_publish_diagnostics_override,
-					-- 		{}
-					-- 	),
-					-- },
 				},
-				yamlls = {},
+				-- yamlls = {},
 			}
 
 			-- Default handlers for LSP
@@ -155,15 +104,6 @@ return {
 						end,
 					})
 				end, { desc = "LSP: Format current buffer with LSP" })
-
-				-- if client.server_capabilities.codeLensProvider then
-				-- 	vim.api.nvim_create_autocmd({ "BufEnter", "InsertLeave", "CursorHold" }, {
-				-- 		buffer = buffer_number,
-				-- 		callback = vim.lsp.codelens.refresh,
-				-- 		desc = "LSP: Refresh code lens",
-				-- 		group = vim.api.nvim_create_augroup("codelens", { clear = true }),
-				-- 	})
-				-- end
 			end
 
 			-- Iterate over our servers and set them up
@@ -189,27 +129,13 @@ return {
 					formatting.stylua,
 					formatting.ocamlformat,
 					require("null-ls").builtins.formatting.prettierd,
-
-					-- diagnostics
-					-- diagnostics.eslint_d.with({
-					-- condition = function(utils)
-					-- return utils.root_has_file({ ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.json" })
-					-- end,
-					-- }),
-
-					-- code actions
-					-- code_actions.eslint_d.with({
-					-- condition = function(utils)
-					-- return utils.root_has_file({ ".eslintrc.js", ".eslintrc.cjs", ".eslintrc.json" })
-					-- end,
-					-- }),
 				},
 			})
 
-			-- Configure borderd for LspInfo ui
+			-- Configure border for LspInfo ui
 			require("lspconfig.ui.windows").default_options.border = "rounded"
 
-			-- Configure diagostics border
+			-- Configure diagnostics border
 			vim.diagnostic.config({
 				float = {
 					border = "rounded",

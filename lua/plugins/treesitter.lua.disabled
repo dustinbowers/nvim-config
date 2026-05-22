@@ -1,6 +1,7 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "master",
 		build = function()
 			require("nvim-treesitter.install").update({ with_sync = true })
 		end,
@@ -23,6 +24,7 @@ return {
 					"json",
 					"lua",
 					"markdown",
+					"markdown_inline",
 					-- "ocaml",
 					-- "ocaml_interface",
 					"rust",
